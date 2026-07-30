@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ChronoPulse - Precision Glassmorphism Stopwatch</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <!-- Dynamic Ambient Glow Background -->
+    <div class="glow-bg">
+        <div class="blob blob-1"></div>
+        <div class="blob blob-2"></div>
+        <div class="blob blob-3"></div>
+    </div>
+
+    <main class="app-container">
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <i class="fa-solid fa-stopwatch logo-icon"></i>
+                <span>ChronoPulse</span>
+            </div>
+            <button id="soundToggle" class="icon-btn" title="Toggle Sound">
+                <i class="fa-solid fa-volume-high" id="soundIcon"></i>
+            </button>
+        </header>
+
+        <!-- Main Stopwatch Display Ring -->
+        <section class="timer-section">
+            <div class="timer-card">
+                <svg class="progress-ring" width="300" height="300">
+                    <circle class="progress-ring__circle-bg" stroke="rgba(255, 255, 255, 0.05)" stroke-width="8" fill="transparent" r="135" cx="150" cy="150"/>
+                    <circle class="progress-ring__circle" id="progressRing" stroke="url(#gradient)" stroke-width="8" fill="transparent" r="135" cx="150" cy="150"/>
+                    <defs>
+                        <linearGradient id="gradient" x1="0%" y1="0%" x2="100%" y2="100%">
+                            <stop offset="0%" stop-color="#00f2fe" />
+                            <stop offset="100%" stop-color="#4facfe" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+
+                <div class="timer-content">
+                    <span class="status-badge" id="statusBadge">READY</span>
+                    <div class="time-display" id="display">
+                        <span id="hours">00</span>:<span id="minutes">00</span>:<span id="seconds">00</span><span class="ms-wrapper">.<span id="milliseconds">00</span></span>
+                    </div>
+                    <div class="timer-subtext">HOURS : MIN : SEC . MS</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Action Buttons -->
+        <section class="controls-section">
+            <button id="reset" class="btn btn-secondary" disabled>
+                <i class="fa-solid fa-rotate-left"></i>
+                <span>Reset</span>
+            </button>
+            <button id="start" class="btn btn-primary btn-start">
+                <i class="fa-solid fa-play" id="startIcon"></i>
+                <span id="startText">Start</span>
+            </button>
+            <button id="lap" class="btn btn-secondary" disabled>
+                <i class="fa-solid fa-flag"></i>
+                <span>Lap</span>
+            </button>
+        </section>
+
+        <!-- Quick Lap Analytics -->
+        <section class="stats-grid" id="statsGrid" style="display: none;">
+            <div class="stat-card">
+                <span class="stat-label">Total Laps</span>
+                <span class="stat-value" id="statTotalLaps">0</span>
+            </div>
+            <div class="stat-card stat-fastest">
+                <span class="stat-label">Fastest Lap</span>
+                <span class="stat-value" id="statFastest">--:--.--</span>
+            </div>
+            <div class="stat-card stat-slowest">
+                <span class="stat-label">Slowest Lap</span>
+                <span class="stat-value" id="statSlowest">--:--.--</span>
+            </div>
+        </section>
+
+        <!-- Lap History List -->
+        <section class="laps-section">
+            <div class="laps-header">
+                <h3><i class="fa-solid fa-list-ol"></i> Lap History</h3>
+                <button id="clearLaps" class="clear-btn" style="display: none;">Clear</button>
+            </div>
+            <div class="laps-container">
+                <div class="empty-state" id="emptyState">
+                    <i class="fa-regular fa-clock"></i>
+                    <p>Press <strong>Start</strong> and record your laps</p>
+                </div>
+                <ul id="lapList" class="lap-list"></ul>
+            </div>
+        </section>
+
+        <!-- Footer / Shortcuts hint -->
+        <footer class="app-footer">
+            <p><kbd>Space</kbd> Start/Pause &nbsp;•&nbsp; <kbd>L</kbd> Lap &nbsp;•&nbsp; <kbd>R</kbd> Reset</p>
+        </footer>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
